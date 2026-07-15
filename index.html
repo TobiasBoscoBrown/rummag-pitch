@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Rumm.ag &amp; Build My Tribe Marketing Proposal</title>
+<meta name="description" content="Three modules. Build your own plan. Flat fee locked for six months, every deliverable counted, and an honest model of when Rumm.ag starts paying for it."/>
+<meta property="og:title" content="Rumm.ag &amp; Build My Tribe Marketing Proposal"/>
+<meta property="og:description" content="Three modules. Build your own plan. Flat fee locked for six months, every deliverable counted."/>
+<meta property="og:image" content="https://buildmytribe.io/automation_output/demo_blog_covers/rummag-church-rummage-sale-volunteer-hours.jpg?v=1"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --blue:#2563eb; --green:#059669; --ink:#0f172a; --mid:#475569; --soft:#94a3b8;
+  --line:#e2e8f0; --bg:#ffffff; --sf:#f8fafc; --warn:#b45309; --warnbg:#fffbeb;
+  --bad:#b91c1c; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --bar:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font:16px/1.65 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom) + 20px);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(150deg,var(--blue) 0%,var(--green) 100%);color:#fff;padding:44px 0 40px;margin-bottom:8px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+h1{font-size:31px;line-height:1.15;letter-spacing:-.03em;font-weight:800;margin-bottom:12px}
+.hero p{font-size:16px;opacity:.95;max-width:34em}
+.hero .by{margin-top:20px;font-size:13px;opacity:.8}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.02em;font-weight:700;margin:0 0 6px}
+h3{font-size:15px;font-weight:700;margin:24px 0 6px}
+p{margin-bottom:12px}
+.sub{color:var(--mid);font-size:14.5px}
+a{color:var(--blue)}
+section{padding:36px 0 4px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+.num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;margin-right:9px;flex:none}
+.h2row{display:flex;align-items:center;margin-bottom:8px}
+b,strong{font-weight:650}
+code{font-size:12px;background:var(--sf);padding:1px 5px;border-radius:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.mods{display:grid;gap:12px;margin:20px 0 8px}
+.mod{
+  border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);
+  cursor:pointer;transition:border-color .15s,background .15s,transform .1s;
+  display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:start;
+}
+.mod:active{transform:scale(.995)}
+.mod.on{border-color:var(--green);background:#f0fdf4}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--soft);display:grid;place-items:center;margin-top:1px;transition:.15s;flex:none}
+.mod.on .box{background:var(--green);border-color:var(--green)}
+.box svg{width:14px;height:14px;stroke:#fff;stroke-width:3.2;fill:none;opacity:0;transition:.15s}
+.mod.on .box svg{opacity:1}
+.mname{font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+.mdesc{font-size:13.5px;color:var(--mid);margin-top:4px;line-height:1.55}
+.mprice{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.mprice span{display:block;font-size:10.5px;font-weight:500;color:var(--soft);letter-spacing:0}
+.req{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#fef3c7;color:var(--warn);padding:2px 6px;border-radius:4px;margin-top:6px}
+.total{border:2px solid var(--ink);border-radius:14px;padding:18px;margin-top:14px;background:var(--ink);color:#fff}
+.total.max{background:linear-gradient(150deg,var(--blue),var(--green));border-color:transparent}
+.trow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tlabel{font-size:13px;opacity:.8;font-weight:500}
+.tbig{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tbig small{font-size:14px;font-weight:500;opacity:.7;letter-spacing:0}
+.tnote{font-size:12.5px;opacity:.85;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2)}
+.tname{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;opacity:.75;margin-bottom:2px}
+.supply{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
+.sup{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px}
+.sup .v{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--blue)}
+.sup .l{font-size:11.5px;color:var(--mid);margin-top:1px;line-height:1.35}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;font-size:14.5px}
+.card.warn{background:var(--warnbg);border-color:#fde68a}
+.card.flag{background:#fef2f2;border-color:#fecaca}
+.card.good{background:#f0fdf4;border-color:#bbf7d0}
+.card .t{font-weight:700;margin-bottom:6px;font-size:14.5px}
+.card p:last-child{margin-bottom:0}
+.phone{background:#f1f5f9;border-radius:18px;padding:16px;margin:16px 0}
+.phone .hdr{font-size:11px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.09em;margin-bottom:10px;text-align:center}
+.bubble{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;display:block;color:inherit}
+.bubble img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--line)}
+.bmeta{padding:11px 13px}
+.bdom{font-size:10.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.btitle{font-weight:700;font-size:14px;line-height:1.35;margin:3px 0;letter-spacing:-.01em}
+.bdesc{font-size:12.5px;color:var(--mid);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:11px;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--mid);padding:4px 9px;border-radius:20px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mid);padding:8px 10px;background:var(--sf);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg);overflow:hidden}
+summary{padding:14px 16px;cursor:pointer;font-weight:650;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:19px;color:var(--soft);font-weight:400;line-height:1}
+details[open] summary::after{content:"\2212"}
+details[open] summary{border-bottom:1px solid var(--line)}
+.dbody{padding:14px 16px}
+.dbody > :last-child{margin-bottom:0}
+.ctrl{margin-bottom:16px}
+.crow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:10px}
+.crow label{font-size:13.5px;color:var(--mid);font-weight:500}
+.crow output{font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;color:var(--blue)}
+input[type=range]{width:100%;accent-color:var(--green);height:26px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{text-align:center;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px 6px}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat .l{font-size:10px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin-top:3px;line-height:1.3}
+.chartbox{position:relative;height:230px;margin-top:10px}
+ul.terms{list-style:none;display:grid;gap:12px}
+ul.terms li{padding-left:22px;position:relative;font-size:14.5px}
+ul.terms li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.bar .bl{min-width:0}
+.bar .bn{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bp{font-size:24px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.bar .bp small{font-size:12px;font-weight:500;color:var(--soft)}
+.cta{
+  background:var(--ink);color:#fff;border:none;border-radius:10px;
+  padding:13px 18px;font:650 14.5px 'Inter',system-ui,sans-serif;
+  cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block;
+}
+.cta.max{background:linear-gradient(120deg,var(--blue),var(--green))}
+.foot{margin-top:36px;padding:20px 0 8px;border-top:1px solid var(--line);color:var(--soft);font-size:12px;line-height:1.6}
+@media(min-width:600px){
+  h1{font-size:38px}
+  .hero{padding:56px 0 50px}
+  h2{font-size:25px}
+  .supply{grid-template-columns:repeat(4,1fr)}
+  .chartbox{height:270px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Marketing Proposal</div>
+    <h1>Rumm.ag &amp; Build&nbsp;My&nbsp;Tribe</h1>
+    <p>Three modules. Build your own plan below. Every deliverable counted, flat fee locked for six months, and an honest model of when the business starts paying for it.</p>
+    <div class="by">Tobias Brown &middot; July 14, 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="plan">
+  <div class="h2row"><span class="num">1</span><h2>Build your plan</h2></div>
+  <p class="sub">Tap the modules. The price updates as you go.</p>
+
+  <div class="mods" id="mods">
+    <div class="mod on" data-k="content" data-p="300">
+      <div class="box"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></div>
+      <div>
+        <div class="mname">Content &amp; Social</div>
+        <div class="mdesc">8 blog posts a month, each with its own podcast episode and cover image. 1 educational guide. 36 social posts across Instagram, Facebook, Threads, X, and LinkedIn, all cut from the posts.</div>
+        <span class="req">The minimum tier</span>
+      </div>
+      <div class="mprice">$300<span>per month</span></div>
+    </div>
+
+    <div class="mod" data-k="video" data-p="200">
+      <div class="box"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></div>
+      <div>
+        <div class="mname">Video</div>
+        <div class="mdesc">2 recording sessions cut into 16 clips, captioned and 9:16. Adds TikTok, YouTube Shorts, and Reels, taking you from 36 posts a month to 76.</div>
+        <span class="req">Needs you on camera 90 min/mo</span>
+      </div>
+      <div class="mprice">$200<span>per month</span></div>
+    </div>
+
+    <div class="mod" data-k="outreach" data-p="200">
+      <div class="box"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></div>
+      <div>
+        <div class="mname">Outreach</div>
+        <div class="mdesc">100 orgs a month found by fundraiser signal, tracked on a board you can see, and personally DM'd on Instagram or Threads. Replies come straight to Mom.</div>
+      </div>
+      <div class="mprice">$200<span>per month</span></div>
+    </div>
+  </div>
+
+  <div class="total" id="total">
+    <div class="tname" id="tname">Content &amp; Social</div>
+    <div class="trow">
+      <div class="tbig"><span id="tprice">$300</span><small>/mo</small></div>
+      <div style="text-align:right">
+        <div class="tlabel">6 months</div>
+        <div style="font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums" id="tsix">$1,950</div>
+      </div>
+    </div>
+    <div class="tnote" id="tnote"></div>
+  </div>
+
+  <div class="supply" id="supply"></div>
+  <p class="sub" id="supplynote"></p>
+
+  <div class="card good">
+    <div class="t">Why six months and not month to month</div>
+    <p>SEO on a new domain takes 6 to 12 months, with months 1 to 3 producing close to nothing. A three month contract is a contract to fail, because it ends right before the work starts paying. Six months is the shortest term where you get to see whether this actually worked. We revisit at month 7, and not before.</p>
+  </div>
+
+  <div class="card">
+    <div class="t">Flat fee, locked for the full term</div>
+    <p>No timesheets, no hourly billing, no surprise invoices, no mid contract price increase. You're buying the count above, not my hours. <b>If a piece doesn't ship, it doesn't bill.</b></p>
+  </div>
+</section>
+
+<section id="sample">
+  <div class="h2row"><span class="num">2</span><h2>One I already made you</h2></div>
+  <p class="sub">Not a mockup. A real post, live right now, built with the same engine that makes the other 47.</p>
+
+  <div class="phone">
+    <div class="hdr">What it looks like when someone shares it</div>
+    <a class="bubble" href="https://buildmytribe.io/demo-blog/rummag-church-rummage-sale-volunteer-hours" target="_blank" rel="noopener">
+      <img src="https://buildmytribe.io/automation_output/demo_blog_covers/rummag-church-rummage-sale-volunteer-hours.jpg?v=1" alt="A folding table of donated items with handwritten price tags in a church fellowship hall"/>
+      <div class="bmeta">
+        <div class="bdom">buildmytribe.io</div>
+        <div class="btitle">Is a Church Rummage Sale Worth It? Run the Volunteer Hour Math First</div>
+        <div class="bdesc">A good church rummage sale raises $2,000 to $5,000 in a weekend. Run the volunteer hour math before you book the hall, and see what your sale really earns.</div>
+      </div>
+    </a>
+    <div class="chips">
+      <span class="chip">2:01 podcast</span>
+      <span class="chip">Live calculator</span>
+      <span class="chip">3 question quiz</span>
+      <span class="chip">6 FAQs</span>
+      <span class="chip">5 cited sources</span>
+      <span class="chip">Custom cover</span>
+    </div>
+  </div>
+
+  <p class="sub"><b>That card is the whole argument.</b> Every post ships with a cover, a title written to be clicked, and Open Graph tags so it renders like that everywhere it gets shared. Tap it and read the real thing.</p>
+
+  <details>
+    <summary>What's actually in the post</summary>
+    <div class="dbody">
+      <p class="sub">The argument runs on sourced third party data, none of it invented: a good church sale raises <b>$2,000 to $5,000</b> a weekend, costs about <b>150 volunteer hours</b>, and therefore returns about <b>$20 an hour</b> against a volunteer hour that <a href="https://independentsector.org/blog/2026-value-of-volunteer-time-release/" target="_blank" rel="noopener">Independent Sector values at $36.14</a>. Rummage pricing sits at 10 to 20% of retail because everything has to clear in two days. Then the leftovers leave in a thrift chain's truck and get sold a second time, for someone else's balance sheet.</p>
+      <p class="sub" style="margin-bottom:0">It never claims Rumm.ag is better. It runs the math and lets an org director reach the end themselves. <b>That's the cold call arriving warm.</b></p>
+    </div>
+  </details>
+
+  <p class="sub"><b>For comparison:</b> a freelance SEO writer charges $150 to $500 for a single post of that length, and that's the post on its own. No podcast, no cover, no social cut from it, and nobody publishing it for you.</p>
+</section>
+
+<section id="posts">
+  <div class="h2row"><span class="num">3</span><h2>Every post, named</h2></div>
+  <p class="sub">36 a month on Content. 76 with Video. Here's each one and where it comes from.</p>
+
+  <details>
+    <summary>The 36, by platform</summary>
+    <div class="dbody">
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Platform</th><th>Post type</th><th class="n">/mo</th><th>From</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2"><b>Instagram</b></td><td>Carousel, 5-7 slides</td><td class="n">4</td><td>That week's blog</td></tr>
+          <tr><td>Stat or quote card</td><td class="n">4</td><td>Pull quote</td></tr>
+          <tr><td rowspan="2"><b>Facebook</b></td><td>Blog link post</td><td class="n">4</td><td>The other blog</td></tr>
+          <tr><td>Local org spotlight</td><td class="n">4</td><td>Org with a sale 2wk out</td></tr>
+          <tr><td rowspan="2"><b>Threads</b></td><td>Text post</td><td class="n">4</td><td>Blog atomized</td></tr>
+          <tr><td>Conversation starter</td><td class="n">4</td><td>Cause pillar</td></tr>
+          <tr><td rowspan="2"><b>X</b></td><td>Thread, 5-8 posts</td><td class="n">4</td><td>Blog atomized</td></tr>
+          <tr><td>Single stat</td><td class="n">4</td><td>Blog or progress</td></tr>
+          <tr><td><b>LinkedIn</b></td><td>Build in public</td><td class="n">4</td><td>Founder story</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="sub" style="margin-bottom:0"><b>Eight blogs become 36 posts.</b> Every one is a byproduct of something already written. Nothing gets made twice.</p>
+    </div>
+  </details>
+
+  <div class="card warn">
+    <div class="t">Straight talk on what social actually does in month two</div>
+    <p>2026 engagement rates: TikTok 4.25%, Instagram 0.98% and falling, Facebook 0.15%, X 0.10%. Facebook organic reach caps at 2 to 5% of followers you already have, and Rumm.ag has zero. Instagram doesn't show new accounts to non followers.</p>
+    <p><b>So here's the honest version: the blog posts are the asset, and the social is support.</b> 48 indexed posts still rank and still bring org directors in two years from now. The social keeps the accounts alive, which is what makes DM outreach possible at all.</p>
+    <p style="margin-bottom:0">If you want social that reaches strangers on its own, that's Video, because <b>TikTok is the only platform that puts a new account in front of people who don't follow it.</b> I'd rather tell you that than sell you 40 more posts into an empty room.</p>
+  </div>
+
+  <details>
+    <summary>What the content is about</summary>
+    <div class="dbody">
+      <p class="sub">Chapter 15 asks for thrift hauls and "how much we raised" reveals. Both need inventory and a finished fundraiser, so neither can run yet. Here's what runs instead, none of it waiting on anything.</p>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Pillar</th><th>What it looks like</th></tr></thead>
+        <tbody>
+          <tr><td><b>Educational</b><br><span class="sub">40%</span></td><td>"How to price a used couch." "The 5 things that never sell at a rummage sale." Needs zero customers. Ranks. Org directors search this exact stuff.</td></tr>
+          <tr><td><b>Build in public</b><br><span class="sub">25%</span></td><td>You building Rumm.ag. Why you started it. What broke this week. The only content a pre launch company genuinely owns.</td></tr>
+          <tr><td><b>Cause &amp; mission</b><br><span class="sub">20%</span></td><td>Where donated goods actually end up. What a thrift chain pays your cause for your TV, which is nothing. This is the argument for the whole company.</td></tr>
+          <tr><td><b>Local org spotlight</b><br><span class="sub">15%</span></td><td>Feature a Boise church's sale that's two weeks out. Tag them. No pitch. Same orgs as outreach.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="sub" style="margin-bottom:0">Once one fundraiser closes, hauls and reveals unlock and take over. The weekly newsletter and case studies switch on then too, at no change in price.</p>
+    </div>
+  </details>
+</section>
+
+<section id="outreach">
+  <div class="h2row"><span class="num">4</span><h2>Outreach, 100 orgs a month</h2></div>
+  <p class="sub"><b>Not a directory. A signal.</b> We don't DM 100 random Boise orgs. We DM orgs with a fundraiser about to launch, running now, or just finished, because those orgs have a live problem and a deadline.</p>
+
+  <div class="supply" style="grid-template-columns:1fr 1fr">
+    <div class="sup"><div class="v">10-25%</div><div class="l">Cold DM reply rate</div></div>
+    <div class="sup"><div class="v">0.64%</div><div class="l">Cold email reply rate</div></div>
+  </div>
+
+  <details open>
+    <summary>The three windows</summary>
+    <div class="dbody">
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Window</th><th>What the DM says</th></tr></thead>
+        <tbody>
+          <tr><td><b>About to launch</b><br><span class="sub">2-4 wks out</span></td><td>Your sale reaches whoever drives to the parking lot on Saturday. Here's how it also reaches people who don't.</td></tr>
+          <tr><td><b>Running now</b><br><span class="sub">live</span></td><td>List what isn't moving while the sale is still on. It's already sorted and priced.</td></tr>
+          <tr><td><b>Just finished</b><br><span class="sub">the day after</span></td><td><b>What happens to what didn't sell?</b> They're standing in a room full of leftovers, tired, and the alternative is hauling it to a thrift chain that pays their cause nothing.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="sub"><b>The day after is the best window and nobody works it.</b> Every rummage sale ends with leftovers. Not an edge case, the guaranteed outcome of every sale, every year. Your own 15.9 and 15.11 already name leftover monetization as the wedge.</p>
+      <p class="sub" style="margin-bottom:0"><b>Annual sales repeat, which keeps the list full year round.</b> A church that ran a sale last June runs one this June. I find last year's post and the DM lands three weeks before this year's date, before they've even announced it. That's how 100 stays 100 in January.</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <div class="t">Expect 10 to 25 replies a month</div>
+    <p>Not all yes, plenty of "not right now." But 10 to 25 real conversations against the 1 or 2 the same effort produces over email. <b>I fill the pipeline, Mom takes the conversations.</b></p>
+    <p style="margin-bottom:0"><b>Volume, so the account doesn't get blocked.</b> New accounts can send roughly 5 to 10 cold DMs a day before Instagram temporarily blocks them. 100 orgs a month is 3 to 4 a day, under the floor. It's also why setup builds the accounts first: by the time outreach starts they've been posting for two weeks and look like a real Boise business rather than a bot.</p>
+  </div>
+</section>
+
+<section id="model">
+  <div class="h2row"><span class="num">5</span><h2>When does this pay for itself?</h2></div>
+  <p class="sub">Built from your own numbers. An 8% platform take, because your script says 92% goes to the cause. A 3 month free pilot before an org pays anything. Move the sliders.</p>
+
+  <div class="card" style="background:var(--bg)">
+    <div class="ctrl">
+      <div class="crow"><label for="s1">Orgs signed per month</label><output id="o1">4</output></div>
+      <input type="range" id="s1" min="1" max="10" step="1" value="4">
+    </div>
+    <div class="ctrl">
+      <div class="crow"><label for="s2">Avg org volume per year</label><output id="o2">$5,000</output></div>
+      <input type="range" id="s2" min="1000" max="40000" step="1000" value="5000">
+    </div>
+    <div class="ctrl">
+      <div class="crow"><label for="s3">Platform take</label><output id="o3">8%</output></div>
+      <input type="range" id="s3" min="1" max="20" step="1" value="8">
+    </div>
+    <div class="ctrl" style="margin-bottom:4px">
+      <div class="crow"><label for="s4">Your monthly fee</label><output id="o4">$300/mo</output></div>
+      <input type="range" id="s4" min="0" max="1000" step="50" value="300">
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v" id="k1">...</div><div class="l">Break even</div></div>
+      <div class="stat"><div class="v" id="k2">...</div><div class="l">Paying orgs needed</div></div>
+      <div class="stat"><div class="v" id="k3">...</div><div class="l">Cash out by then</div></div>
+    </div>
+
+    <div class="chartbox"><canvas id="c"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="t">Reading the flat part</div>
+    <p style="margin-bottom:0">Revenue sits at zero for the first three months because your Chapter 15 stage 4 gives every org a free 3 month pilot. Orgs are signing that whole time, which is the grey line climbing. They just aren't paying yet. An org signed in month 1 starts paying in month 4. <b>The gap between the grey line and the green one is your pilot promise, working exactly as designed.</b></p>
+  </div>
+
+  <div class="card warn">
+    <div class="t">The honest caveat</div>
+    <p style="margin-bottom:0">These numbers assume orgs actually sign at the rate set above. I can put 10 to 25 conversations a month in front of Mom. Whether they close is a sales question rather than a marketing one, and that's her side of the table, not mine.</p>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="h2row"><span class="num">6</span><h2>The SEO audit comes first</h2></div>
+  <div class="card flag">
+    <div class="t">I won't write a word until I've crawled the site.</div>
+    <p>Chapter 15's whole growth theory rests on one claim: that every fundraiser page and item listing is a Google landing page. That claim is testable, and it's worth testing before either of us spends a month acting on it.</p>
+    <p>Admin editable catalogs in particular have a habit of rendering fine for humans and returning nothing to a crawler. Royal Sparkle Creations had that exact bug, same architecture: browsers saw the full catalog, Google saw a header and a footer. It was the biggest leak in the funnel and it hid for months.</p>
+    <p><b>What I check:</b> what's actually indexed against what should be, whether crawlers see your real page content, titles and meta, heading structure, schema markup, sitemap and robots, internal linking, canonicals, page speed, mobile rendering.</p>
+    <p style="margin-bottom:0"><b>You get a prioritized report and Scotty fixes it.</b> If it comes back clean, you've confirmed the foundation is real and I start writing with confidence. If it doesn't, this is the highest value thing in the whole proposal and it happened before you paid for content sitting on top of a hole.</p>
+  </div>
+  <div class="card good">
+    <div class="t">One finding, free, before you've paid anything</div>
+    <p style="margin-bottom:0">Your homepage's <code>og:image</code> points at <b>http://localhost:3000</b>. There's no canonical tag and no structured data. Every share of rumm.ag on Facebook, iMessage, or LinkedIn renders a broken image right now, on a site whose growth plan runs on social sharing. That took one query. The audit is the rest of them.</p>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="h2row"><span class="num">7</span><h2>Terms</h2></div>
+  <ul class="terms">
+    <li><b>Content &amp; Social is $300, Video is $200, Outreach is $200. All three together is $700 with the setup fee waived.</b> Setup is $150 on any other combination. Six month term either way, rate locked so I can't raise it mid contract.</li>
+    <li><b>Flat fee, no timesheets.</b> You're buying the count in section 1. If it doesn't ship, it doesn't bill.</li>
+    <li><b>Newsletter and case studies included at no extra cost</b> from the month a fundraiser closes. The scope grows, the price doesn't.</li>
+    <li><b>Scope changes get written down before they happen.</b> If you want something outside section 1, we agree it in writing first rather than discovering it in month five. This clause protects both of us.</li>
+    <li><b>Either of us can end it early for cause</b> with 30 days notice. A six month term shouldn't trap anyone in something that's gone wrong.</li>
+    <li><b>I keep the right to write up the results as a case study.</b> Names and numbers only with your say so. The work becomes a portfolio piece for Build My Tribe, which is part of why the price is what it is.</li>
+    <li><b>We revisit at month 7</b>, with six months of data on the table. Not before, and not on a guess.</li>
+  </ul>
+</section>
+
+<div class="foot">
+  Every figure is sourced. DM and cold email benchmarks: Influencer Marketing Hub 2026 research, Instantly 2026 benchmark study, Sales.co study across 2M emails. Instagram DM limits: 2026 platform guidance. Engagement rates: Socialinsider 2026 benchmarks. Volunteer hour value: Independent Sector 2026. SEO timelines: Shopify and Search Engine Land. Take rate, pilot length, and posting cadence come from Chapter 15 itself.
+</div>
+
+</div>
+
+<div class="bar">
+  <div class="bl">
+    <div class="bn" id="barname">Content &amp; Social</div>
+    <div class="bp"><span id="barprice">$300</span><small>/mo</small></div>
+  </div>
+  <a class="cta" id="barcta" href="#plan">Build your plan</a>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>"$"+Math.round(n).toLocaleString();
+
+const MODS={content:300,video:200,outreach:200};
+const state={content:true,video:false,outreach:false};
+
+const SUPPLY={
+  content:[["48","blog posts"],["48","podcast episodes"],["48","cover images"],["6","guides"],["216","social posts"]],
+  video:[["96","video clips"],["12","recording sessions"]],
+  outreach:[["600","orgs researched &amp; DM'd"],["1","prospect tracker"]]
+};
+
+function render(){
+  const on=Object.keys(state).filter(k=>state[k]);
+  const monthly=on.reduce((s,k)=>s+MODS[k],0);
+  const isMax=on.length===3;
+  const setup=(isMax||monthly===0)?0:150;
+  const six=monthly*6+setup;
+
+  let name;
+  if(on.length===0) name="Nothing selected";
+  else if(isMax) name="Maximum Growth Plan";
+  else if(on.length===1&&state.content) name="Content &amp; Social";
+  else name=on.map(k=>({content:"Content",video:"Video",outreach:"Outreach"}[k])).join(" + ");
+
+  $('tname').innerHTML=name;
+  $('tprice').textContent=fmt(monthly);
+  $('tsix').textContent=fmt(six);
+  $('barname').innerHTML=name;
+  $('barprice').textContent=fmt(monthly);
+  $('total').classList.toggle('max',isMax);
+  $('barcta').classList.toggle('max',isMax);
+
+  if(on.length===0){
+    $('tnote').textContent="Pick at least one module to see a price.";
+  } else if(isMax){
+    $('tnote').innerHTML="<b>Setup fee waived.</b> That is $150 off, plus the only version where TikTok is switched on and 600 orgs get contacted. The 600 orgs work out to <b>$2 each.</b>";
+  } else {
+    $('tnote').innerHTML="Plus <b>$150 setup</b>, one time. It covers the SEO audit, your social accounts built and branded, the content calendar, keyword research, voice calibration, and the prospect tracker. <b>Waived if you take all three.</b>";
+  }
+
+  const sup=on.flatMap(k=>SUPPLY[k]);
+  $('supply').innerHTML=sup.map(function(x){return '<div class="sup"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';}).join("");
+  $('supplynote').innerHTML=on.length?"Everything above ships across the six month term, for <b>"+fmt(six)+"</b> total.":"Pick a module above.";
+
+  const fee=$('s4');
+  if(monthly>0&&+fee.value!==monthly){ fee.value=monthly; model(); }
+}
+
+document.querySelectorAll('.mod').forEach(function(el){
+  el.addEventListener('click',function(){
+    const k=el.dataset.k;
+    state[k]=!state[k];
+    el.classList.toggle('on',state[k]);
+    render();
+  });
+});
+
+const PILOT=3, MONTHS=36;
+let chart;
+function model(){
+  const signed=+$('s1').value, vol=+$('s2').value, take=+$('s3').value/100, fee=+$('s4').value;
+  $('o1').textContent=signed; $('o2').textContent=fmt(vol);
+  $('o3').textContent=(take*100)+"%"; $('o4').textContent=fmt(fee)+"/mo";
+  const rev=[],cum=[],sgn=[];
+  let cash=0,be=null,beOrgs=null,beCash=null;
+  for(let m=1;m<=MONTHS;m++){
+    const signedTotal=m*signed;
+    const p=(m-PILOT)>0?(m-PILOT)*signed:0;
+    const r=p*vol*take/12;
+    sgn.push(signedTotal); rev.push(r);
+    cash+=fee-r; cum.push(cash);
+    if(be===null&&fee>0&&r>=fee){ be=m; beOrgs=p; beCash=cash; }
+  }
+  if(fee===0){ $('k1').textContent="n/a"; $('k2').textContent="0"; $('k3').textContent="$0"; }
+  else if(be===null){
+    $('k1').textContent="36+";
+    $('k2').textContent=Math.ceil(fee*12/(vol*take));
+    $('k3').textContent=fmt(Math.max(0,cum[MONTHS-1]));
+  } else {
+    $('k1').textContent="Month "+be;
+    $('k2').textContent=beOrgs;
+    $('k3').textContent=fmt(Math.max(0,beCash));
+  }
+  const labels=Array.from({length:MONTHS},function(_,i){return i+1;});
+  const feeLine=labels.map(function(){return fee;});
+  if(chart){
+    chart.data.datasets[0].data=rev;
+    chart.data.datasets[1].data=feeLine;
+    chart.data.datasets[2].data=sgn;
+    chart.update('none'); return;
+  }
+  const pilotShade={
+    id:'pilotShade',
+    beforeDatasetsDraw:function(c){
+      const ctx=c.ctx, chartArea=c.chartArea, scales=c.scales;
+      const x0=scales.x.getPixelForValue(0), x1=scales.x.getPixelForValue(PILOT-1);
+      ctx.save();
+      ctx.fillStyle='rgba(180,83,9,.08)';
+      ctx.fillRect(x0,chartArea.top,x1-x0,chartArea.bottom-chartArea.top);
+      ctx.fillStyle='#b45309';
+      ctx.font='600 9.5px Inter,system-ui,sans-serif';
+      ctx.fillText('free pilot',x0+4,chartArea.top+11);
+      ctx.restore();
+    }
+  };
+  chart=new Chart($('c'),{
+    type:'line',
+    data:{labels:labels,datasets:[
+      {label:'Rumm.ag revenue',data:rev,borderColor:'#059669',backgroundColor:'rgba(5,150,105,.08)',fill:true,tension:.25,pointRadius:0,borderWidth:2,yAxisID:'y'},
+      {label:'Your fee',data:feeLine,borderColor:'#b91c1c',borderDash:[5,4],pointRadius:0,borderWidth:1.5,fill:false,yAxisID:'y'},
+      {label:'Orgs signed',data:sgn,borderColor:'#94a3b8',borderWidth:1.5,pointRadius:0,stepped:true,fill:false,yAxisID:'y1'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{labels:{boxWidth:9,font:{size:10.5},padding:10}},
+        tooltip:{callbacks:{
+          title:function(c){return "Month "+c[0].label;},
+          label:function(c){return c.dataset.yAxisID==='y1'?c.dataset.label+": "+c.parsed.y:c.dataset.label+": "+fmt(c.parsed.y)+"/mo";},
+          afterBody:function(c){
+            const m=+c[0].label;
+            const paying=(m-PILOT)>0?(m-PILOT)*(+$('s1').value):0;
+            return paying+" past their free pilot and paying";
+          }
+        }}},
+      scales:{
+        x:{title:{display:true,text:'Month',font:{size:10}},grid:{display:false},ticks:{font:{size:10},maxTicksLimit:8}},
+        y:{position:'left',ticks:{font:{size:10},callback:function(v){return "$"+v.toLocaleString();}},grid:{color:'#f1f5f9'}},
+        y1:{position:'right',ticks:{font:{size:10},precision:0},grid:{display:false}}
+      }},
+    plugins:[pilotShade]
+  });
+}
+['s1','s2','s3','s4'].forEach(function(i){$(i).addEventListener('input',model);});
+render(); model();
+</script>
+</body>
+</html>
